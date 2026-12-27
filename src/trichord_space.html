@@ -8,8 +8,6 @@
     <title>Chord Space for Trichords</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
-    <script src="CsoundAudioNode.js"></script>
-    <script src="csound_loader.js"></script>
     <script src='CsoundAC.js'></script>
     <script src="sprintf.js"></script>
     <script src="three.js"></script>
@@ -389,38 +387,11 @@ function escape_html(text)
         var title = document.title;
 
         var play_ = async function () {
-            try {
-                let messages_textarea = document.getElementById("console");
-                messages_textarea.value = "";
-                let csound_ = await get_csound(csound_message_callback);
-                if (csound_ == null) {
-                    return;
-                }
-                let seconds = await csound_.GetScoreTime();
-                csound_message_callback("Score time: " + seconds + "\n");
-                if (seconds > 0) {
-                    csound_message_callback("Already playing...\n");
-                    return;
-                }
-                csd = document.getElementById('csd').value;
-                await csound_.CompileCsdText(csd);
-                await csound_.Start();
-                await csound_.Perform();
-            } catch (err) {
-                csound_message_callback(err.name + ': ' + err.message + ' ' + err.line + '\n');
-                alert("Csound has not finished loading... wait a bit and try again.");
-            }
+            csound_message_callback("This package provides CsoundAC only.\n");
         }
 
         var stop_ = async function () {
-            let csound_ = await get_csound(csound_message_callback);
-            let seconds = await csound_.GetScoreTime();
-            csound_message_callback("Score time: " + seconds + "\n");
-            if (seconds > 0) {
-                await csound_.Stop();
-                await csound_.Cleanup();
-                await csound_.Reset();
-            }
+            csound_message_callback("This package provides CsoundAC only.\n");
         }
 
         var gk_update = async function (name, value) {
@@ -864,45 +835,7 @@ function escape_html(text)
                 this.prior_chord = null;
             }
             async play_chord() {
-                let csound_ = await get_csound(csound_message_callback);
-                if (csound_ == null) {
-                    return;
-                }
-                // Stop playing the prior chord.
-                if (this.prior_chord !== null) {
-                    if (this.current_chord.equals(this.prior_chord)) {
-                        return;
-                    }
-                    for (let voice = 0; voice < this.prior_chord.voices(); ++voice) {
-                        let instrument = 1. + voice;
-                        let time = 0.;
-                        let duration = 0.;
-                        let key = 60. + this.prior_chord.getPitch(voice);
-                        let velocity = 60.;
-                        let x = 0.;
-                        let y = voice / 4.;
-                        let z = 0.;
-                        let event = sprintf("i %9.4f %9.4f %9.4f %9.4f %9.4f %9.4f %9.4f %9.4f \n", -instrument, time, duration, key, velocity, x, y, z);
-                        csound_.ReadScore(event);
-                    }
-                }
-                // Start playing the currrent chord.
-                if (this.current_chord == null) {
-                    return;
-                } else {
-                    for (let voice = 0; voice < this.current_chord.voices(); ++voice) {
-                        let instrument = 1. + voice;
-                        let time = 0.;
-                        let duration = -100.;
-                        let key = 60 + this.current_chord.getPitch(voice);
-                        let velocity = 60.;
-                        let x = 0.;
-                        let y = voice / 4.;
-                        let z = 0.;
-                        let event = sprintf("i %9.4f %9.4f %9.4f %9.4f %9.4f %9.4f %9.4f %9.4f \n", instrument, time, duration, key, velocity, x, y, z);
-                        csound_.ReadScore(event);
-                    }
-                }
+                return;
             }
             render() {
                 this.renderer.render(this.scene, this.camera);

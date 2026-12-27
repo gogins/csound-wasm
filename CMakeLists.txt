@@ -328,50 +328,6 @@ set(CSOUND_WASM_COMMON_LINK_OPTIONS
     "-sWASM=1"
 )
 
-add_executable(CsoundAudioProcessor
-    src/csound_embind.cpp
-)
-
-
-set_target_properties(CsoundAudioProcessor PROPERTIES
-    OUTPUT_NAME "CsoundAudioProcessor"
-    SUFFIX ".js"
-    RUNTIME_OUTPUT_DIRECTORY "${CSOUND_WASM_ARTIFACT_DIR}"
-)
-
-target_compile_options(CsoundAudioProcessor PRIVATE
-    ${CSOUND_WASM_COMMON_COMPILE_OPTIONS}
-)
-
-target_include_directories(CsoundAudioProcessor PRIVATE
-    "${CMAKE_SOURCE_DIR}/src"
-    "${CMAKE_SOURCE_DIR}/dependencies"
-    "${CMAKE_SOURCE_DIR}/dependencies/csound-ac"
-    "${CMAKE_SOURCE_DIR}/dependencies/csound/include"
-    "${CMAKE_SOURCE_DIR}/dependencies/csound/H"
-    "${CMAKE_SOURCE_DIR}/dependencies/csound/interfaces"
-    "${CSOUND_WASM_SNDFILE_INCLUDE_DIR}"
-    "${Eigen_INCLUDE_DIR}"
-)
-
-target_link_libraries(CsoundAudioProcessor PRIVATE
-    ${CSOUND_WASM_CSOUND_TARGET}
-    ${CSOUND_WASM_SNDFILE_TARGET}
-)
-add_dependencies(CsoundAudioProcessor libsndfile_external)
-
-target_link_options(CsoundAudioProcessor PRIVATE
-    --bind
-    ${CSOUND_WASM_COMMON_LINK_OPTIONS}
-    "${CSOUND_WASM_EXPORTED_RUNTIME_METHODS_FLAG}"
-    "-sRESERVED_FUNCTION_POINTERS=2"
-    "-sSINGLE_FILE=1"
-    "-sWASM_ASYNC_COMPILATION=0"
-    "--source-map-base=."
-    "--pre-js=${CMAKE_SOURCE_DIR}/src/CsoundAudioProcessor_prejs.js"
-    "--post-js=${CMAKE_SOURCE_DIR}/src/CsoundAudioProcessor_postjs.js"
-)
-
 add_executable(CsoundACWasm
     CsoundAC/csoundac_embind.cpp
 )
@@ -419,8 +375,7 @@ target_link_options(CsoundACWasm PRIVATE
     "-sMODULARIZE=1"
     "-sRESERVED_FUNCTION_POINTERS=1"
     # CsoundAC is intentionally emitted as JavaScript plus a separate
-    # CsoundAC.wasm file. This avoids the large single-file async loader path
-    # while retaining the single-file AudioWorklet processor build above.
+    # CsoundAC.wasm file. This avoids the large single-file async loader path.
     "-sSINGLE_FILE=0"
     "-sWASM_ASYNC_COMPILATION=1"
     "--source-map-base=."
@@ -436,10 +391,7 @@ target_link_options(CsoundACWasm PRIVATE
 
 set(CSOUND_WASM_STATIC_FILES
     "${CMAKE_SOURCE_DIR}/README.md"
-    "${CMAKE_SOURCE_DIR}/src/csound_loader.js"
-    "${CMAKE_SOURCE_DIR}/src/CsoundAudioNode.js"
     "${CMAKE_SOURCE_DIR}/src/dat.gui.js"
-    "${CMAKE_SOURCE_DIR}/src/minimal.html"
     "${CMAKE_SOURCE_DIR}/src/sprintf.js"
     "${CMAKE_SOURCE_DIR}/src/tinycolor.js"
     "${CMAKE_SOURCE_DIR}/src/three.js"
@@ -467,7 +419,6 @@ endforeach()
 
 add_custom_target(stage_dist ALL
     COMMAND "${CMAKE_COMMAND}" -E copy_if_different ${CSOUND_WASM_STATIC_FILES} "${CSOUND_WASM_DIST_DIR}"
-    COMMAND "${CMAKE_COMMAND}" -E copy_if_different "$<TARGET_FILE:CsoundAudioProcessor>" "${CSOUND_WASM_DIST_DIR}/CsoundAudioProcessor.js"
     COMMAND "${CMAKE_COMMAND}" -E copy_if_different "$<TARGET_FILE:CsoundACWasm>" "${CSOUND_WASM_DIST_DIR}/CsoundAC.js"
     COMMAND "${CMAKE_COMMAND}" -E copy_if_different "${CSOUND_AC_WASM_OUTPUT}" "${CSOUND_WASM_DIST_DIR}/CsoundAC.wasm"
     COMMAND "${CMAKE_COMMAND}" -E copy_directory "${CMAKE_SOURCE_DIR}/dependencies/csound-ac/patches" "${CSOUND_WASM_DIST_DIR}/patches"
@@ -475,7 +426,6 @@ add_custom_target(stage_dist ALL
     COMMAND /bin/sh -c "find '${CSOUND_WASM_DIST_DIR}' -maxdepth 1 -name '--*' -exec rm -rf {} +"
     DEPENDS
         prepare_runtime_dirs
-        CsoundAudioProcessor
         CsoundACWasm
     COMMENT "Staging runtime files into dist/"
 )

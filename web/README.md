@@ -13,10 +13,11 @@ on a permissions icon to the left of the URL).
 
 ## Introduction
 
-THis directory builds and packages csound-wasm (Csound for WebAssembly), 
-which includes my WebAssembly build of [Csound](https://github.com/csound/csound) 
-and a WebAssembly build of my [Csound Algorithmic Composition](https://github.com/gogins/csound-ac) 
-library. 
+This directory builds and packages the WebAssembly build of my
+[Csound Algorithmic Composition](https://github.com/gogins/csound-ac)
+library. Csound itself is still compiled because CsoundAC links it, but this
+package no longer ships `CsoundAudioNode` or `CsoundAudioProcessor`. Browser
+pages that need Csound should use `@csound/browser`. 
 
 This project has now been ported to Csound version 7. The Csound class in 
 this build is compatible with the Csound API from Csound 6, and much is 
@@ -62,9 +63,8 @@ To validate your build or installation, go the `csound-wasm/web` directory. Exec
 python3 -m http.server
 ```
 
-Then navigate to `http://localhost:8000` and view `minimal.html`. Click on 
-the Play button to validate your installation. Do the same with 
-`trichord_space.html` which uses CsoundAC in addition to Csound.
+Then navigate to `http://localhost:8000` and view `trichord_space.html`,
+which loads `CsoundAC.js` and `CsoundAC.wasm`.
 
 ## Building
 
@@ -82,10 +82,10 @@ The main build scripts are:
 
 1. `build-prequisites-wasm.sh`, which installs or updates the Emscripten SDK.
    
-2. `build-wasm.sh`, which updates submodules, builds libsndfile, Csound for WASM, 
-   and CsoundAC for WASM, and creates a release package that also includes 
-   examples, Csound instrument definitions, miscellaneous JavaScript files, 
-   and so on.
+2. `build-wasm.sh`, which updates submodules, builds libsndfile, Csound for WASM,
+   and CsoundAC for WASM, and creates a release package that also includes
+   examples, Csound instrument definitions, miscellaneous JavaScript files,
+   and so on. The staged runtime keeps `CsoundAC.js` and `CsoundAC.wasm`.
 
 ## Release Notes
 
