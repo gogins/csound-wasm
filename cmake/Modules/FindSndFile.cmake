@@ -1,4 +1,4 @@
-# Shim find module for the csound-wasm WebAssembly build.
+# Shim find module for the csound-ac-wasm WebAssembly build.
 #
 # The top-level CMakeLists builds libsndfile as an isolated ExternalProject and
 # exposes it through the SndFile_INCLUDE_DIR / SndFile_LIBRARY cache variables

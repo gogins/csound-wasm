@@ -1,7 +1,7 @@
 {
   "main": "index.html",
-  "name": "Emscripten Csound",
-  "description": "Use Emscripten Csound in NW.js",
+  "name": "csound-ac-wasm",
+  "description": "WebAssembly build of CsoundAC",
   "version": "1.0.0-beta",
   "keywords": [
     "Csound",

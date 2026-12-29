@@ -1,123 +1,72 @@
-# csound-wasm
+# csound-ac-wasm
 
-Michae Gogins, Edward Costello, Steven Yi, Henri Manson<br>
+Michael Gogins<br>
 https://github.com/gogins<br>
 http://michaelgogins.tumblr.com
 
-## Important Note
-
-In order for Csound to use audio, the microphone, and MIDI, the user must 
-grant these permissions for the site hosting Csound to the Web browser 
-(usually by right-clicking on the lock symbol to the left of the URL, or 
-on a permissions icon to the left of the URL).
-
 ## Introduction
 
-This directory builds and packages the WebAssembly build of my
-[Csound Algorithmic Composition](https://github.com/gogins/csound-ac)
-library. Csound itself is still compiled because CsoundAC links it, but this
-package no longer ships `CsoundAudioNode` or `CsoundAudioProcessor`. Browser
-pages that need Csound should use `@csound/browser`. 
+This repository builds and packages the WebAssembly build of
+[CsoundAC](https://github.com/gogins/csound-ac), the Csound Algorithmic
+Composition library. The staged runtime is `CsoundAC.js` and `CsoundAC.wasm`.
 
-This project has now been ported to Csound version 7. The Csound class in 
-this build is compatible with the Csound API from Csound 6, and much is 
-compatible with the API from Csound 7.
+Csound itself is still compiled, because CsoundAC links it. This package does
+not ship a browser Csound runtime. Pages that need Csound should use
+[`@csound/browser`](https://github.com/csound/csound/tree/main/csound/browser).
 
-The canonical `@csound/browser` and `@csound/web_audio` projects also offer 
-a WebAssembly build of Csound. I am retaining and will continue to maintain 
-`csound-wasm` because my version of the Csound API is much closer to the 
-original C++ interface, supports printing Csound messages from JavaScript, can 
-be used after simply dropping a few files into a static Web site without 
-requiring rollups, and also remains backwardly compatible with earlier 
-compositions that used this library. As long as this project is easy to 
-maintain, I will continue to support it and use it.
+The build uses Csound 7. CsoundAC in this package has the same facilities as
+the C++ library, including music models, chord spaces, and score generation,
+and somewhat less speed.
 
-This build uses the new WebAudio AudioWorklet for superior performance with 
-fewer audio issues. Features include:
-
-* A new JavaScript interface to Csound that follows, as exactly as possible,
-  the interface defined by the Csound class in `csound.hpp` and also
-  implemented in CsoundOboe by `csound_oboe.hpp` for the Csound for Android
-  app, and by `csound.node`.
-
-* Additional Csound API methods exposed to JavaScript.
-
-Please log any bug reports or requests for enhancements at
-https://github.com/gogins/csound-extended/issues.
+Please log bug reports or suggestions at
+https://github.com/gogins/csound-ac-wasm/issues.
 
 ## Changes
 
-See https://github.com/gogins/csound-wasm/commits/develop for the commit log.
+See https://github.com/gogins/csound-ac-wasm/commits/main for the commit log.
 
 ## Installation
 
-Download the latest version of `csound-wasm-{version.zip}` from the 
-[release page here](https://github.com/gogins/csound-extended/releases). Unzip 
-it and it is ready to use.
+Download the latest `csound-ac-wasm-{version}.zip` from the
+[release page](https://github.com/gogins/csound-ac-wasm/releases). Unzip it
+and it is ready to use. Copy `CsoundAC.js` and `CsoundAC.wasm` next to the
+page that loads them.
 
 ## Testing
 
-To validate your build or installation, go the `csound-wasm/web` directory. Execute:
+To validate a build or installation, go to the `csound-ac-wasm/web` directory
+and run:
 
 ```
 python3 -m http.server
 ```
 
-Then navigate to `http://localhost:8000` and view `trichord_space.html`,
-which loads `CsoundAC.js` and `CsoundAC.wasm`.
+Then open `http://localhost:8000/trichord_space.html`. That page loads
+`CsoundAC.js` and `CsoundAC.wasm`.
 
 ## Building
 
-If you are simply going to _use_ csound-wasm, download the binary release 
-hosted here. If you are going to _build_ csound-wasm, for example in order to 
-debug or contribute to it, follow these instructions.
+If you are going to use csound-ac-wasm, download the binary release. If you
+are going to build it, follow these instructions.
 
-You will need to make sure that the boost header files and the Eigen library 
-for matrix algebra are available to the Emscripten toolchain. The easiest way 
-to do this is to install the `libeigen3-dev` and `libboost-dev` system 
-packages, and make them available to the Emscripten toolchain. Only header 
-files from these packages are used here.
+Boost headers and Eigen must be available to the Emscripten toolchain. On
+Debian or Ubuntu, install `libeigen3-dev` and `libboost-dev`. Only the header
+files are used.
 
 The main build scripts are:
 
-1. `build-prequisites-wasm.sh`, which installs or updates the Emscripten SDK.
-   
-2. `build-wasm.sh`, which updates submodules, builds libsndfile, Csound for WASM,
-   and CsoundAC for WASM, and creates a release package that also includes
-   examples, Csound instrument definitions, miscellaneous JavaScript files,
-   and so on. The staged runtime keeps `CsoundAC.js` and `CsoundAC.wasm`.
+1. `build-prerequisites-wasm.sh`, which installs or updates the Emscripten SDK.
+
+2. `build-wasm.sh`, which updates submodules, builds libsndfile, Csound for
+   WASM, and CsoundAC for WASM, and writes the release package. The staged
+   runtime keeps `CsoundAC.js` and `CsoundAC.wasm`.
 
 ## Release Notes
 
 ### [v4.0.0-beta]
 
- - Ported to Csound version 7.
-
- - It is now possible to optimize the WASM build for speed.
- 
- - Many build scripts have been re-implemented in CMakeLists.txt.
-
- - Changed directory layout.
-
-### [v0.3.3](https://github.com/gogins/csound-wasm/commits/v0.3.2)
-
- - Added a `CsoundAudioNode.GetFileData` method to enable users to get data 
- from ta file in the memory filesystem of the AudioWorkletGlobalScope, e.g. a 
- soundfile record by Csound's `fout` opcode, into the browser's JavaScript 
- context, where it can be downloaded.
-
- - Enable source level debugging of C/C++ code compiled to WASM in DWARF 
- format. Very useful!
-
- - Updated Csound.
-
-### [v0.3.2](https://github.com/gogins/csound-wasm/commits/v0.3.2)
-
- - Updated Csound to version 6.19.0.
-
- - Improved the WebAssembly builds of Csound and CsoundAC to support 
-   running either in NW.js with native Csound, or in Web browsers with 
-   Csound for WebAssembly. This makes it possible, e.g., to compose pieces 
-   using Strudel with native Csound, VST plugins, access to the local 
-   filesystem, and so on.
-
+- Ported to Csound version 7.
+- The package ships CsoundAC only. Browser pages that need Csound use
+  `@csound/browser`.
+- Many build scripts have been re-implemented in `CMakeLists.txt`.
+- Changed directory layout.

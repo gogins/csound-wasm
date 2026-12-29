@@ -4,3 +4,4 @@ build-wasm
 dist
 csound-emscripten-*
 csound-wasm-*
+csound-ac-wasm-*

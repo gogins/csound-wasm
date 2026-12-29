@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.28)
 
-project(csound-wasm LANGUAGES C CXX)
+project(csound-ac-wasm LANGUAGES C CXX)
 
 set(CSOUND_WEB_ASSEMBLY_VERSION "4.0.0-beta" CACHE STRING "Csound WebAssembly version")
 
@@ -303,12 +303,12 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Emscripten")
         set(CSOUND_WASM_ENVIRONMENT_LINK_FLAG "SHELL:-sENVIRONMENT=[\"web\",\"worker\"]")
     else()
         if(NOT EMSCRIPTEN_VERSION)
-            message(WARNING "csound-wasm: EMSCRIPTEN_VERSION unset; using pre-5.0 ENVIRONMENT=-s form (comma string). If linking fails, use emcmake from emsdk 5.x or set EMSCRIPTEN in the environment.")
+            message(WARNING "csound-ac-wasm: EMSCRIPTEN_VERSION unset; using pre-5.0 ENVIRONMENT=-s form (comma string). If linking fails, use emcmake from emsdk 5.x or set EMSCRIPTEN in the environment.")
         endif()
         set(CSOUND_WASM_ENVIRONMENT_LINK_FLAG "SHELL:-sENVIRONMENT=web,worker")
     endif()
     set(CSOUND_WASM_EXPORTED_RUNTIME_METHODS_FLAG "SHELL:-sEXPORTED_RUNTIME_METHODS=[\"ccall\",\"cwrap\",\"FS\"]")
-    message(STATUS "csound-wasm: Emscripten '${EMSCRIPTEN_VERSION}' — ${CSOUND_WASM_ENVIRONMENT_LINK_FLAG}")
+    message(STATUS "csound-ac-wasm: Emscripten '${EMSCRIPTEN_VERSION}' — ${CSOUND_WASM_ENVIRONMENT_LINK_FLAG}")
 endif()
 
 set(CSOUND_WASM_COMMON_COMPILE_OPTIONS
@@ -438,8 +438,8 @@ add_custom_target(stage_web ALL
 )
 
 add_custom_target(package_wasm ALL
-    COMMAND "${CMAKE_COMMAND}" -E tar cfv "${CMAKE_SOURCE_DIR}/csound-wasm-${CSOUND_WEB_ASSEMBLY_VERSION}.zip" --format=zip .
+    COMMAND "${CMAKE_COMMAND}" -E tar cfv "${CMAKE_SOURCE_DIR}/csound-ac-wasm-${CSOUND_WEB_ASSEMBLY_VERSION}.zip" --format=zip .
     DEPENDS stage_web
     WORKING_DIRECTORY "${CSOUND_WASM_DIST_DIR}"
-    COMMENT "Creating csound-wasm.zip from dist/"
+    COMMENT "Creating csound-ac-wasm.zip from dist/"
 )

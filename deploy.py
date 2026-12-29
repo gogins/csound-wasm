@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Deploy files from csound-wasm/dist to dependent local projects.
+Deploy files from csound-ac-wasm/dist to dependent local projects.
 """
 
 from pathlib import Path
@@ -22,10 +22,6 @@ targets = [
 names = [
     "CsoundAC.js",
     "CsoundAC.wasm",
-    "CsoundAudioNode.js",
-    "CsoundAudioProcessor.js",
-    "csound_loader.js",
-    "minimal.html",
     "trichord_space.html",
     "patches",
     "silencio",

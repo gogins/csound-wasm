@@ -2,7 +2,7 @@
 clear
 set -euo pipefail
 
-echo "Building csound-wasm for WebAssembly..."
+echo "Building csound-ac-wasm for WebAssembly..."
 
 export EMSCRIPTEN_ALLOW_NEWER_PYTHON=1
 source "${EMSDK:-$HOME/emsdk}/emsdk_env.sh"

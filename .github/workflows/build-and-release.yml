@@ -72,12 +72,12 @@ jobs:
       - name: Upload zip artifact
         uses: actions/upload-artifact@v4
         with:
-          name: csound-wasm
-          path: csound-wasm-*.zip
+          name: csound-ac-wasm
+          path: csound-ac-wasm-*.zip
           if-no-files-found: error
 
       - name: Upload to GitHub Release
         if: github.ref_type == 'tag'
         uses: softprops/action-gh-release@v2
         with:
-          files: csound-wasm-*.zip
+          files: csound-ac-wasm-*.zip
