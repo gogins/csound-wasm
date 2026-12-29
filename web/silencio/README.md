@@ -6,7 +6,7 @@ http://michaelgogins.tumblr.com
 
 ## Introduction
 
-__**PLEASE NOTE: The algorithmic composition code here is now deprecated in favor of the WebAssembly build/JavaScript interface to CsoundAC, also maintained in this repository. The JavaScript ChordSpace code contains many errors that have been fixed in the CsoundAC Chord class. Please use CsoundAC for new compositions.**__
+__**PLEASE NOTE: The algorithmic composition code here is now deprecated in favor of the WebAssembly build of CsoundAC in [csound-ac-wasm](https://github.com/gogins/csound-ac-wasm). The JavaScript ChordSpace code contains many errors that have been fixed in the CsoundAC Chord class. Please use CsoundAC for new compositions.**__
 
 Generative music, algorithmic composition, score generation, call it what you will. Silencio is the first system for algorithmic composition that is designed to run on smartphones and tablets as well as personal computers. 
 
@@ -26,7 +26,7 @@ Silencio is designed to be used with [Csound](http://csound.github.io/) as part 
 
 4. csound.node for Windows and Linux.
 
-5. Csound for WebAssembly.
+5. Csound for WebAssembly, from [`@csound/browser`](https://github.com/csound/csound/tree/main/csound/browser).
 
 Currently, the environments I recommend for musicians are csound.node running in [NW.js](http://nwjs.io/) on the desktop, and [Csound for Android](https://play.google.com/store/apps/details?id=com.csounds.Csound6&hl=en) for mobile devices.
 
